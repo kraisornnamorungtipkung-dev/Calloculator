@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calramity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════
+     SCREEN: LOGIN
+══════════════════════════════════════════ -->
+  <div id="screen-login" class="screen active">
+    <div class="stars-bg"></div>
+    <div class="login-wrap">
+      <div class="login-box">
+        <div class="login-glow-bar"></div>
+        <div class="login-logo">
+          <div class="logo-icon">⚡</div>
+          <div class="logo-title">LEVELUP LIFE</div>
+          <div class="logo-sub">GAME · HABIT · WORKOUT · MEAL</div>
+        </div>
+        <div class="role-tabs">
+          <button class="role-tab active" data-role="user" onclick="App.setRole('user',this)">🎮 ผู้เล่น</button>
+          <button class="role-tab" data-role="host" onclick="App.setRole('host',this)">👑 โฮสต์</button>
+        </div>
+        <div class="form-group">
+          <label>ชื่อผู้ใช้</label>
+          <input type="text" id="login-user" placeholder="กรอกชื่อผู้ใช้" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label>รหัสผ่าน</label>
+          <input type="password" id="login-pass" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary" onclick="App.login()">เข้าสู่ระบบ</button>
+        <div class="login-error" id="login-error"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+     SCREEN: USER APP
+══════════════════════════════════════════ -->
+  <div id="screen-app" class="screen">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-logo">⚡ LEVELUP</div>
+      <nav class="topbar-nav">
+        <button class="nav-btn active" onclick="App.showTab('home',this)">🏠 หน้าหลัก</button>
+        <button class="nav-btn" onclick="App.showTab('quests',this)">⚔️ เควส</button>
+        <button class="nav-btn" onclick="App.showTab('meal',this)">🍱 มื้ออาหาร</button>
+        <button class="nav-btn" onclick="App.showTab('workout',this)">💪 ออกกำลัง</button>
+        <button class="nav-btn" onclick="App.showTab('tdee',this)">🔢 TDEE</button>
+      </nav>
+      <div class="topbar-status">
+        <div class="status-chip gold"><span>💰</span><span id="hud-money">0</span></div>
+        <div class="status-chip green"><span>✨</span><span id="hud-exp">0</span> EXP</div>
+        <div class="status-chip purple">LV.<span id="hud-level">1</span></div>
+        <button class="btn-logout" onclick="App.logout()">ออก</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- ── TAB: HOME ── -->
+      <div id="tab-home" class="tab-pane active">
+        <div class="hero-section">
+          <div class="hero-left">
+            <div class="char-card">
+              <div class="char-avatar" id="char-avatar">🧙</div>
+              <div class="char-name" id="char-name-display">Player</div>
+              <div class="char-title" id="char-title-display">Beginner</div>
+              <div class="stat-bars">
+                <div class="stat-row">
+                  <span class="stat-label">LV</span>
+                  <span class="stat-val" id="stat-level">1</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">EXP</span>
+                  <div class="bar-wrap">
+                    <div class="bar-fill exp-bar" id="exp-bar-fill"></div>
+                  </div>
+                  <span class="stat-val small" id="stat-exp-text">0/100</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">💰</span>
+                  <span class="stat-val gold" id="stat-money">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="daily-summary">
+              <div class="section-title">📊 สรุปวันนี้</div>
+              <div class="summary-grid">
+                <div class="summary-card">
+                  <div class="s-icon">⚔️</div>
+                  <div class="s-num" id="sum-quests">0</div>
+                  <div class="s-label">เควสเสร็จ</div>
+                </div>
+                <div class="summary-card">
+                  <div class="s-icon">🍱</div>
+                  <div class="s-num" id="sum-meals">0</div>
+                  <div class="s-label">มื้ออาหาร</div>
+                </div>
+                <div class="summary-card">
+                  <div class="s-icon">💪</div>
+                  <div class="s-num" id="sum-workouts">0</div>
+                  <div class="s-label">ออกกำลัง</div>
+                </div>
+                <div class="summary-card">
+                  <div class="s-icon">🔥</div>
+                  <div class="s-num" id="sum-streak">0</div>
+                  <div class="s-label">วันต่อเนื่อง</div>
+                </div>
+              </div>
+            </div>
+            <div class="today-meal-section">
+              <div class="section-title">🎲 มื้อสุ่มวันนี้</div>
+              <div id="today-meal-display" class="today-meal-card">
+                <div class="meal-roll-msg">กด "สุ่มมื้ออาหาร" เพื่อรับเมนูวันนี้!</div>
+              </div>
+              <button class="btn-accent" onclick="App.rollMeal()">🎲 สุ่มมื้ออาหาร</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: QUESTS ── -->
+      <div id="tab-quests" class="tab-pane">
+        <div class="section-title">⚔️ เควสที่มีทั้งหมด</div>
+        <div id="quest-list" class="quest-grid"></div>
+        <div class="section-title mt-24">✅ เควสที่ทำเสร็จแล้ว</div>
+        <div id="quest-done-list" class="quest-grid dimmed"></div>
+      </div>
+
+      <!-- ── TAB: MEAL ── -->
+      <div id="tab-meal" class="tab-pane">
+        <div class="section-title">🍱 รายการอาหารทั้งหมด</div>
+        <div class="tdee-info-bar" id="meal-tdee-bar">คำนวณ TDEE ก่อนเพื่อดูแคลอรี่เป้าหมาย</div>
+        <div id="meal-list" class="meal-grid"></div>
+      </div>
+
+      <!-- ── TAB: WORKOUT ── -->
+      <div id="tab-workout" class="tab-pane">
+        <div class="section-title">💪 บันทึกการออกกำลังกาย</div>
+        <div class="workout-log-form card">
+          <div class="form-row">
+            <div class="form-group">
+              <label>ประเภทการออกกำลังกาย</label>
+              <input type="text" id="wo-type" placeholder="เช่น วิ่ง, เวท, ว่ายน้ำ" />
+            </div>
+            <div class="form-group">
+              <label>ระยะเวลา (นาที)</label>
+              <input type="number" id="wo-duration" placeholder="30" min="1" />
+            </div>
+            <div class="form-group">
+              <label>ความเข้มข้น</label>
+              <select id="wo-intensity">
+                <option value="light">เบา</option>
+                <option value="moderate" selected>ปานกลาง</option>
+                <option value="hard">หนัก</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-accent" onclick="App.logWorkout()">➕ บันทึก</button>
+        </div>
+        <div class="section-title mt-24">📋 ประวัติการออกกำลังกาย</div>
+        <div id="workout-history" class="workout-list"></div>
+      </div>
+
+      <!-- ── TAB: TDEE ── -->
+      <div id="tab-tdee" class="tab-pane">
+        <div class="tdee-container">
+          <div class="section-title">🔢 คำนวณค่า TDEE</div>
+          <div class="tdee-card card">
+            <div class="form-row">
+              <div class="form-group">
+                <label>เพศ</label>
+                <select id="tdee-sex">
+                  <option value="male">ชาย</option>
+                  <option value="female">หญิง</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>อายุ (ปี)</label>
+                <input type="number" id="tdee-age" placeholder="25" min="1" max="120" />
+              </div>
+              <div class="form-group">
+                <label>ส่วนสูง (ซม.)</label>
+                <input type="number" id="tdee-height" placeholder="170" min="100" max="250" />
+              </div>
+              <div class="form-group">
+                <label>น้ำหนัก (กก.)</label>
+                <input type="number" id="tdee-weight" placeholder="65" min="20" max="300" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>ระดับการออกกำลังกาย</label>
+              <select id="tdee-activity">
+                <option value="1.2">ไม่ค่อยออกกำลังกาย (Sedentary)</option>
+                <option value="1.375">เบา 1-3 วัน/สัปดาห์</option>
+                <option value="1.55" selected>ปานกลาง 3-5 วัน/สัปดาห์</option>
+                <option value="1.725">หนัก 6-7 วัน/สัปดาห์</option>
+                <option value="1.9">หนักมาก (นักกีฬา)</option>
+              </select>
+            </div>
+            <button class="btn-primary" onclick="App.calcTDEE()">คำนวณ TDEE</button>
+          </div>
+          <div id="tdee-result" class="tdee-result hidden">
+            <div class="tdee-big-num" id="tdee-value">0</div>
+            <div class="tdee-unit">แคลอรี่ / วัน</div>
+            <div class="tdee-goals">
+              <div class="goal-chip red">ลดน้ำหนัก: <span id="tdee-cut">0</span> kcal</div>
+              <div class="goal-chip green">รักษาน้ำหนัก: <span id="tdee-maintain">0</span> kcal</div>
+              <div class="goal-chip blue">เพิ่มน้ำหนัก: <span id="tdee-bulk">0</span> kcal</div>
+            </div>
+            <div class="tdee-bmr">BMR (พลังงานพื้นฐาน): <span id="tdee-bmr-val">0</span> kcal/วัน</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+     SCREEN: DASHBOARD (HOST)
+══════════════════════════════════════════ -->
+  <div id="screen-dashboard" class="screen">
+    <header class="topbar dash-topbar">
+      <div class="topbar-logo">👑 HOST DASHBOARD</div>
+      <nav class="topbar-nav">
+        <button class="nav-btn active" onclick="Dash.showTab('meals',this)">🍱 จัดการอาหาร</button>
+        <button class="nav-btn" onclick="Dash.showTab('quests',this)">⚔️ จัดการเควส</button>
+        <button class="nav-btn" onclick="Dash.showTab('stats',this)">📊 สถิติ</button>
+      </nav>
+      <button class="btn-logout" onclick="App.logout()">ออกจากระบบ</button>
+    </header>
+
+    <main class="main-content">
+
+      <!-- ── DASH TAB: MEALS ── -->
+      <div id="dash-tab-meals" class="tab-pane active">
+        <div class="section-title">🍱 เพิ่มรายการอาหาร</div>
+        <div class="card form-card">
+          <div class="form-row">
+            <div class="form-group flex2">
+              <label>ชื่ออาหาร</label>
+              <input type="text" id="d-meal-name" placeholder="เช่น ข้าวผัดกุ้ง" />
+            </div>
+            <div class="form-group">
+              <label>แคลอรี่ (kcal)</label>
+              <input type="number" id="d-meal-cal" placeholder="500" />
+            </div>
+            <div class="form-group">
+              <label>หมวดหมู่</label>
+              <select id="d-meal-cat">
+                <option>อาหารหลัก</option>
+                <option>อาหารเช้า</option>
+                <option>ของว่าง</option>
+                <option>เครื่องดื่ม</option>
+                <option>ของหวาน</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>รูปภาพ (URL หรือ Upload)</label>
+            <div class="img-input-row">
+              <input type="text" id="d-meal-img-url" placeholder="https://..." />
+              <span class="or-divider">หรือ</span>
+              <label class="btn-upload">
+                📁 เลือกไฟล์
+                <input type="file" id="d-meal-img-file" accept="image/*" style="display:none"
+                  onchange="App.previewImg(this,'d-meal-preview')" />
+              </label>
+            </div>
+            <img id="d-meal-preview" class="img-preview hidden" />
+          </div>
+          <div class="form-group">
+            <label>หมายเหตุ</label>
+            <input type="text" id="d-meal-note" placeholder="โปรตีนสูง, คีโต, ฯลฯ" />
+          </div>
+          <button class="btn-primary" onclick="Dash.addMeal()">➕ เพิ่มอาหาร</button>
+        </div>
+        <div class="section-title mt-24">📋 รายการอาหารทั้งหมด</div>
+        <div id="dash-meal-list" class="dash-item-grid"></div>
+      </div>
+
+      <!-- ── DASH TAB: QUESTS ── -->
+      <div id="dash-tab-quests" class="tab-pane">
+        <div class="section-title">⚔️ เพิ่มเควส</div>
+        <div class="card form-card">
+          <div class="form-row">
+            <div class="form-group flex2">
+              <label>ชื่อเควส</label>
+              <input type="text" id="d-q-name" placeholder="เช่น วิ่ง 5 กม." />
+            </div>
+            <div class="form-group">
+              <label>EXP รางวัล</label>
+              <input type="number" id="d-q-exp" placeholder="100" min="0" />
+            </div>
+            <div class="form-group">
+              <label>เงินรางวัล 💰</label>
+              <input type="number" id="d-q-money" placeholder="50" min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>คำอธิบายเควส</label>
+            <input type="text" id="d-q-desc" placeholder="รายละเอียด..." />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>หมวดหมู่</label>
+              <select id="d-q-cat">
+                <option>ออกกำลังกาย</option>
+                <option>อาหาร</option>
+                <option>ไลฟ์สไตล์</option>
+                <option>เกม</option>
+                <option>พิเศษ</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ความยาก</label>
+              <select id="d-q-diff">
+                <option value="easy">⭐ ง่าย</option>
+                <option value="medium" selected>⭐⭐ ปานกลาง</option>
+                <option value="hard">⭐⭐⭐ ยาก</option>
+                <option value="legendary">💎 ตำนาน</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>รูปภาพเควส (URL หรือ Upload)</label>
+            <div class="img-input-row">
+              <input type="text" id="d-q-img-url" placeholder="https://..." />
+              <span class="or-divider">หรือ</span>
+              <label class="btn-upload">
+                📁 เลือกไฟล์
+                <input type="file" id="d-q-img-file" accept="image/*" style="display:none"
+                  onchange="App.previewImg(this,'d-quest-preview')" />
+              </label>
+            </div>
+            <img id="d-quest-preview" class="img-preview hidden" />
+          </div>
+          <button class="btn-primary" onclick="Dash.addQuest()">➕ เพิ่มเควส</button>
+        </div>
+        <div class="section-title mt-24">📋 เควสทั้งหมด</div>
+        <div id="dash-quest-list" class="dash-item-grid"></div>
+      </div>
+
+      <!-- ── DASH TAB: STATS ── -->
+      <div id="dash-tab-stats" class="tab-pane">
+        <div class="section-title">📊 สถิติระบบ</div>
+        <div class="stats-grid">
+          <div class="stat-big-card">
+            <div class="sbc-icon">🍱</div>
+            <div class="sbc-num" id="st-meal-count">0</div>
+            <div class="sbc-label">รายการอาหาร</div>
+          </div>
+          <div class="stat-big-card">
+            <div class="sbc-icon">⚔️</div>
+            <div class="sbc-num" id="st-quest-count">0</div>
+            <div class="sbc-label">เควสทั้งหมด</div>
+          </div>
+          <div class="stat-big-card">
+            <div class="sbc-icon">✅</div>
+            <div class="sbc-num" id="st-done-count">0</div>
+            <div class="sbc-label">เควสที่ทำสำเร็จ</div>
+          </div>
+          <div class="stat-big-card">
+            <div class="sbc-icon">🏆</div>
+            <div class="sbc-num" id="st-level">1</div>
+            <div class="sbc-label">เลเวลผู้เล่น</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+     TOAST NOTIFICATION
+══════════════════════════════════════════ -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ══════════════════════════════════════════
+     LEVEL UP MODAL
+══════════════════════════════════════════ -->
+  <div id="levelup-modal" class="modal-overlay hidden">
+    <div class="levelup-box">
+      <div class="levelup-glow"></div>
+      <div class="levelup-icon">🎉</div>
+      <div class="levelup-title">LEVEL UP!</div>
+      <div class="levelup-sub">คุณขึ้นเป็น Level <span id="levelup-num">2</span></div>
+      <div class="levelup-title-text" id="levelup-title-text">Apprentice</div>
+      <button class="btn-primary" onclick="App.closeLevelUp()">สุดยอด!</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
